@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Northwind CRM</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Yalnız background animasiyası üçün Tailwind config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    keyframes: {
+                        float1: {
+                            '0%, 100%': {
+                                transform: 'translate(0px, 0px) scale(1)'
+                            },
+                            '50%': {
+                                transform: 'translate(60px, -40px) scale(1.08)'
+                            }
+                        },
+                        float2: {
+                            '0%, 100%': {
+                                transform: 'translate(0px, 0px) scale(1)'
+                            },
+                            '50%': {
+                                transform: 'translate(-80px, 50px) scale(1.12)'
+                            }
+                        },
+                        float3: {
+                            '0%, 100%': {
+                                transform: 'translate(0px, 0px) scale(1)'
+                            },
+                            '50%': {
+                                transform: 'translate(40px, 70px) scale(1.05)'
+                            }
+                        }
+                    },
+                    animation: {
+                        float1: 'float1 14s ease-in-out infinite',
+                        float2: 'float2 18s ease-in-out infinite',
+                        float3: 'float3 22s ease-in-out infinite'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="min-h-screen text-slate-900 font-sans selection:bg-indigo-100">
+
+    <div class="fixed inset-0 -z-10">
+
+
+        <div class="absolute inset-0">
+
+            <div class="absolute w-[600px] h-[600px] bg-orange-500/25 rounded-full blur-[160px]
+                top-[-10%] left-[-10%] animate-float1"></div>
+
+            <div class="absolute w-[650px] h-[650px] bg-amber-400/20 rounded-full blur-[180px]
+                top-[20%] right-[-15%] animate-float2"></div>
+
+            <div class="absolute w-[700px] h-[700px] bg-yellow-500/10 rounded-full blur-[200px]
+                bottom-[-20%] left-[20%] animate-float3"></div>
+
+        </div>
+
+        <!-- Grid -->
+        <div class="absolute inset-0 opacity-[0.05]" style="background-image:
+            linear-gradient(to right, #ffffff 1px, transparent 1px),
+            linear-gradient(to bottom, #ffffff 1px, transparent 1px);
+            background-size: 80px 80px;">
+        </div>
+
+        <!-- Dark overlay -->
+        <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/80"></div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-40 bg-white/10 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div></div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 text-white">
+
+        <!-- SEARCH -->
+        <section class="py-10">
+            <div class="relative max-w-2xl flex items-center gap-4">
+
+                <div class="relative flex-1">
+                    <div class="absolute inset-y-0 left-4 flex items-center pointer-events-none text-white/40">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                    </div>
+
+                    <input id="searchInput" type="text" placeholder="Search by company name, location..." class="w-full pl-12 pr-4 py-4 bg-white/10 border border-white/10 rounded-2xl
+                        backdrop-blur-md shadow-sm focus:outline-none focus:ring-4 focus:ring-orange-500/20
+                        placeholder:text-white/40" />
+                </div>
+
+                <button id="createBtn" class="flex items-center gap-2 px-6 py-4 rounded-2xl font-medium
+                    bg-orange-500/20 border border-orange-400/30 backdrop-blur-md
+                    hover:bg-orange-500/40 transition active:scale-95">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    Add Customer
+                </button>
+
+            </div>
+        </section>
+
+        <!-- CARDS -->
+        <section class="pb-20">
+            <div id="cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL -->
+    <div id="modal"
+        class="fixed inset-0 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4 z-50 text-slate-900">
+
+        <div class="bg-white w-full max-w-2xl rounded-[2rem] overflow-hidden shadow-2xl">
+
+            <div class="px-8 py-6 border-b flex justify-between items-center">
+                <h2 id="modalTitle" class="text-xl font-bold">Create Customer</h2>
+                <button id="closeModal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <form id="customerForm" class="p-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                    <div class="md:col-span-2">
+                        <input id="companyName" placeholder="Company Name" class="w-full p-3 rounded-xl border" />
+                    </div>
+
+                    <input id="contactName" placeholder="Contact Name" class="p-3 rounded-xl border" />
+                    <input id="contactTitle" placeholder="Job Title" class="p-3 rounded-xl border" />
+
+                    <input id="country" placeholder="Country" class="p-3 rounded-xl border" />
+                    <input id="city" placeholder="City" class="p-3 rounded-xl border" />
+                    <input id="phone" placeholder="Phone" class="p-3 rounded-xl border" />
+                    <input id="postalCode" placeholder="Postal Code" class="p-3 rounded-xl border" />
+
+                    <input id="region" type="hidden" />
+                    <input id="street" type="hidden" />
+
+                </div>
+
+                <div class="flex justify-end gap-4 mt-8">
+                    <button type="button" id="cancelBtn" class="px-6 py-3 rounded-xl border">Cancel</button>
+
+                    <button class="px-8 py-3 rounded-xl bg-orange-600 text-white">
+                        Save
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+    <script src="./main.js"></script>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+
+</html>
